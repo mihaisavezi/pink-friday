@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pink Friday</title>
+<meta name="description" content="Competitive shopping at the Liberation Sale. Grab it, ram them, pay for it. Free in your browser, with friends.">
+<meta property="og:title" content="Pink Friday"><meta property="og:description" content="Competitive shopping. Up to 79% equal."><meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;700;800&family=Martian+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="load">
+<canvas id="c" aria-label="Shopping game"></canvas>
+<div id="loading">Stocking the shelves</div>
+<main id="menu">
+  <header><span id="net">Shopping with CPU rivals</span><button type="button" id="invite" title="Friends with your link connect directly to you, so your browsers can see each other's IP address.">Invite friends</button></header>
+  <div class="logo"><h1>Pink Friday</h1><p>Competitive shopping. Up to 79% equal.</p></div>
+  <form id="form">
+    <div class="fields"><label>Name<input id="name" maxlength="14" autocomplete="off" placeholder="You"></label><div><span class="lb" id="cl">Trolley</span><div id="cols" role="radiogroup" aria-labelledby="cl"></div></div><button type="button" id="look">Change shopper</button></div>
+    <div class="acts"><button id="go" type="submit">Open the doors</button><p><span id="who" aria-live="polite"></span><span id="how"></span></p></div>
+    <small>Friends who use your invite link connect to you directly, so browsers can see each other’s IP address.</small>
+  </form>
+</main>
+<section id="hud" aria-label="Game status">
+  <ol id="board"></ol>
+  <div id="top"><div><span id="wyear"></span><b id="wname"></b></div><strong id="time"></strong><div id="wbar"></div></div>
+  <div id="ann" aria-live="polite"></div><div id="pop"></div>
+  <div id="last"></div><div id="hint"></div>
+  <div id="trolley"><b id="val">£0</b><div id="slots"></div><span id="mul"></span><div id="dash"><span>Ram ready</span></div></div>
+  <div id="touch"><button id="bclap">Reply</button><button id="bram">Ram</button></div>
+  <div id="tools"><button id="mute">Sound on</button><button id="quit">Leave</button></div>
+</section>
+<section id="end" aria-label="Results"><div class="receipt"><h2>Pink Friday</h2><p>Thank you for your bravery</p><ol id="final"></ol><dl id="rec"></dl><div class="tot"><span>You spent</span><b id="tot"></b></div><p id="note"></p><p id="verdict"></p><div class="bar" aria-hidden="true"></div><div class="btns"><button id="again">Shop again</button><button id="home">Touch grass</button></div></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="content.js"></script><script src="net.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>
