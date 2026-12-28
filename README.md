@@ -2,8 +2,10 @@
 
 Competitive shopping at the Liberation Sale. Grab stock, ram rivals so they spill theirs, and pay before the round ends. Only paid items count.
 
-- Steer: arrows or WASD. Ram: Space. Answer Kyle: E. Mute: M. Street or overhead camera: C. On a phone: drag, and use the buttons.
+- Steer: arrows or WASD. Ram: Space. Throw your cheapest item: F or click. Answer Kyle: E. Mute: M. Street or overhead camera: C. On a phone: drag, and use the buttons.
 - Four restocks per round: First, Second, Third and Fourth Wave. One golden item appears at the centre each time.
+- A thrown item stuns a rival, knocks stock out of their trolley, and then lies on the floor for anyone to take.
+- The Mega Discount appears three times. Keep it for 8 seconds, then pay, and the whole trolley counts double. A ram or a hit knocks it loose.
 - Multiplayer is browser to browser (WebRTC through Trystero) for people who open the same invite link. CPU shoppers fill the empty places.
 
 - Graphics button: Ultra, High or Low. The game lowers the level by itself when the frame rate drops, unless you picked one.

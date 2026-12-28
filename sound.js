@@ -8,6 +8,7 @@ const Snd={on:true,step:0,next:0,
  fx(k,n=0){if(!this.ac)return;const t=this.ac.currentTime,N=(f,d,l,y,v)=>this.note(f,t+d,l,y,v);
   if(k==='grab'){N(420+n*55,0,.09,'triangle',.2);N(630+n*82,.05,.12,'triangle',.18)}if(k==='beep')N(980+n*40,0,.09,'square',.09);if(k==='paid')[523,659,784,1046].forEach((f,i)=>N(f,i*.07,.4,'triangle',.15));
   if(k==='crash'){this.hit(t,.35,.8,500,'lowpass');for(let i=0;i<7;i++)N(700+Math.random()*2600,i*.022,.2,'square',.035)}if(k==='dash')this.hit(t,.28,.35,1400,'bandpass');if(k==='bump')this.hit(t,.12,.3,300,'lowpass');
+  if(k==='throw')this.hit(t,.2,.3,2600,'bandpass');if(k==='smack'){this.hit(t,.16,.7,900,'lowpass');N(240,0,.14,'triangle',.25);N(1500,.03,.1,'square',.04)}if(k==='mega')[523,659,784,1046,1318,1568].forEach((f,i)=>N(f,i*.06,.5,'square',.06));
   if(k==='no')[220,175].forEach((f,i)=>N(f,i*.1,.18,'square',.06));if(k==='ding')[784,659,523].forEach((f,i)=>N(f,i*.22,.9,'sine',.16));if(k==='tick')N(660,0,.12,'square',.08);if(k==='go')N(1320,0,.5,'square',.08);if(k==='kyle')[196,220,196,174].forEach((f,i)=>N(f,i*.1,.12,'sawtooth',.06))},
  // Bossa shop music
  tick(play,speed,wave){if(!this.ac)return;const t=this.ac.currentTime;this.roll.gain.setTargetAtTime(play?Math.min(.05,speed*.0055):0,t,.08);if(this.next<t-.3)this.next=t+.05;const bpm=play?[112,120,128,152][wave]||112:100,C=[[262,330,392,494],[220,262,330,392],[294,349,440,523],[196,247,294,349]];

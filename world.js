@@ -121,6 +121,9 @@ const SHAPE={
  lamp:(a,b)=>[[cyl(.13,.24,.24,24),a,[0,.46,0]],[cyl(.025,.025,.3,10),'#8b95a3',[0,.2,0]],[cyl(.14,.16,.05,20),b,[0,.025,0]],[sph(.07),b,[0,.36,0]]],
  ballot:(a,b)=>[[rb(.5,.42,.4,.04),a,[0,.21,0]],[rb(.26,.03,.06,.01),b,[0,.425,0]],[rb(.2,.24,.02,.005),'#fff',[0,.52,0],[0,0,.1]]],
  gift:(a,b)=>[[rb(.5,.42,.5,.04),a,[0,.21,0]],[rb(.12,.43,.51,.02),b,[0,.21,0]],[rb(.51,.43,.12,.02),b,[0,.21,0]],[tor(.1,.035),b,[-.1,.5,0],[0,0,.4]],[tor(.1,.035),b,[.1,.5,0],[0,0,-.4]]]};
+// The Mega Discount: a gold ticket with the offer printed on both sides
+let ticket;function coupon(){ticket??=(()=>{const s=new THREE.Shape(),w=.62,h=.32,n=.09;s.moveTo(-w,-h);s.lineTo(w,-h);s.lineTo(w,-n);s.absarc(w,0,n,-PI/2,PI/2,true);s.lineTo(w,h);s.lineTo(-w,h);s.lineTo(-w,n);s.absarc(-w,0,n,PI/2,-PI/2,true);s.closePath();return{g:new THREE.ExtrudeGeometry(s,{depth:.05,bevelSize:.02,bevelThickness:.02,bevelSegments:3}).translate(0,0,-.025),m:new THREE.MeshPhysicalMaterial({color:'#ffb52e',metalness:.9,roughness:.22,clearcoat:1}),f:new THREE.MeshBasicMaterial({map:canvasTex(512,256,(x,W,H)=>{x.fillStyle='#e3175f';x.beginPath();x.roundRect(4,4,W-8,H-8,24);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font="400 118px 'Bowlby One'";x.fillText('79%',W/2,96);x.font="400 50px 'Bowlby One'";x.fillStyle='#ffd400';x.fillText('OFF THE GAP',W/2,196)}),transparent:true,color:glow('#fff',1.15)})}})();
+ const g=new THREE.Group(),a=mesh(ticket.g,ticket.m);g.add(a);for(const s of[1,-1]){const f=new THREE.Mesh(G.tface??=new THREE.PlaneGeometry(.98,.5),ticket.f);f.position.z=s*.052;if(s<0)f.rotation.y=PI;g.add(f)}const o=new THREE.Group();g.position.y=.42;o.add(g);return o}
 const stockGeo={};const stock=(t,hero)=>{const k=t[0];stockGeo[k]??=merge(SHAPE[t[2]](t[3],t[4]));return mesh(stockGeo[k],hero?gold:toy)};
 
 // ---------- trolley: chrome wire basket, faces +z, person stands behind it
