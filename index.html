@@ -14,6 +14,8 @@
   <div class="logo"><h1>Pink Friday</h1><p>Competitive shopping. Up to 79% equal.</p></div>
   <form id="form">
     <div class="fields"><label>Name<input id="name" maxlength="14" autocomplete="off" placeholder="You"></label><div><span class="lb" id="cl">Trolley</span><div id="cols" role="radiogroup" aria-labelledby="cl"></div></div><button type="button" id="look">Change shopper</button></div>
+    <div id="modes" role="radiogroup" aria-label="How to play" hidden><button type="button" role="radio" data-m="team"><b>Co-op</b><span>Your crew against the CPUs</span></button><button type="button" role="radio" data-m="solo"><b>Versus</b><span>Everyone for themselves</span></button></div>
+    <div id="levels" role="radiogroup" aria-label="CPU shoppers"><span class="lb">CPU shoppers</span></div>
     <div class="acts"><button id="go" type="submit">Open the doors</button><p><span id="who" aria-live="polite"></span><span id="how"></span></p></div>
     <small>Friends who use your invite link connect to you directly, so browsers can see each other’s IP address.</small>
   </form>
@@ -28,7 +30,7 @@
   <div id="touch"><button id="bclap">Reply</button><button id="bthrow">Throw</button><button id="bram">Ram</button></div>
   <div id="tools"><button id="view">Street view</button><button id="gfx">Graphics</button><button id="mute">Sound on</button><button id="quit">Leave</button></div>
 </section>
-<section id="end" aria-label="Results"><div class="receipt"><h2>Pink Friday</h2><p>Thank you for your bravery</p><ol id="final"></ol><dl id="rec"></dl><div class="tot"><span>You spent</span><b id="tot"></b></div><p id="note"></p><p id="verdict"></p><div class="bar" aria-hidden="true"></div><div class="btns"><button id="again">Shop again</button><button id="home">Touch grass</button></div></div></section>
+<section id="end" aria-label="Results"><div class="receipt"><h2>Pink Friday</h2><p id="thanks">Thank you for your bravery</p><ol id="final"></ol><dl id="rec"></dl><div class="tot"><span id="spent">You spent</span><b id="tot"></b></div><p id="note"></p><p id="verdict"></p><div class="bar" aria-hidden="true"></div><div class="btns"><button id="again">Shop again</button><button id="home">Touch grass</button></div></div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as T from 'three';
