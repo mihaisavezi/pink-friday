@@ -4,7 +4,7 @@
 <meta name="description" content="Competitive shopping at the Liberation Sale. Grab it, ram them, pay for it. Free in your browser, with friends.">
 <meta property="og:title" content="Pink Friday"><meta property="og:description" content="Competitive shopping. Up to 79% equal."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;700;800&family=Martian+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Monoton&family=Pacifico&family=Figtree:wght@500;700;800&family=Martian+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body class="load">
 <canvas id="c" aria-label="Shopping game"></canvas>
@@ -24,10 +24,16 @@
   <div id="ann" aria-live="polite"></div><div id="pop"></div>
   <div id="last"></div><div id="hint"></div>
   <div id="trolley"><b id="val">£0</b><div id="slots"></div><span id="mul"></span><div id="dash"><span>Ram ready</span></div></div>
+  <div id="map"><canvas id="radar" width="176" height="176" aria-label="Map"></canvas></div><div id="heat" title="Rams this round"></div>
   <div id="touch"><button id="bclap">Reply</button><button id="bram">Ram</button></div>
-  <div id="tools"><button id="mute">Sound on</button><button id="quit">Leave</button></div>
+  <div id="tools"><button id="view">Street view</button><button id="gfx">Graphics</button><button id="mute">Sound on</button><button id="quit">Leave</button></div>
 </section>
 <section id="end" aria-label="Results"><div class="receipt"><h2>Pink Friday</h2><p>Thank you for your bravery</p><ol id="final"></ol><dl id="rec"></dl><div class="tot"><span>You spent</span><b id="tot"></b></div><p id="note"></p><p id="verdict"></p><div class="bar" aria-hidden="true"></div><div class="btns"><button id="again">Shop again</button><button id="home">Touch grass</button></div></div></section>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="content.js"></script><script src="net.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{ShaderPass}from'three/addons/postprocessing/ShaderPass.js';import{GTAOPass}from'three/addons/postprocessing/GTAOPass.js';import{UnrealBloomPass}from'three/addons/postprocessing/UnrealBloomPass.js';
+window.THREE={...T,EffectComposer,RenderPass,ShaderPass,GTAOPass,UnrealBloomPass};
+for(const f of['content','net','sound','gfx','world','people','game'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'.js';s.onload=ok;s.onerror=no;document.body.append(s)});
+</script>
 </body></html>
